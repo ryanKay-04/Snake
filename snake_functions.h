@@ -25,8 +25,16 @@ typedef struct Snake {
 
 struct Snake* generate_snake(Map* map);
 
+char check_valid_velocity (Snake* snake, char new_vel);
+
+short ate_apple(Map map, Snake* snake);
+
+int position_transfer(char direction, int position, Map map);
+
 void move_snake(Snake* snake, Map* map);
 
 void checkloss(Snake* snake, Map map);
+
+void free_snake(Snake* snake);
 
 #endif //SNAKE_SNAKE_FUNCTIONS_H

@@ -25,7 +25,6 @@ void update_map(Map* map, Snake* snake);
 
 void print_map(Map map);
 
-//void update_map(char*map, int* snake_pos, char dir, int width, int height);
-
+void free_map(Map* map);
 
 #endif //SNAKE_MAP_FUNCTIONS_H

@@ -11,6 +11,7 @@
 struct Snake* generate_snake(Map* map) {
     struct Snake* newSnake = (struct Snake*) malloc(sizeof(struct Snake));
     if (!newSnake) {
+        printf("no memory");
         exit(1);
     }
     newSnake->position = ((map->height/2)+1) * (map->width+2) + 2;
@@ -24,7 +25,25 @@ struct Snake* generate_snake(Map* map) {
     return newSnake;
 }
 
-int ate_apple(Map map, Snake* snake) {
+char check_valid_velocity (Snake* snake, char new_vel) {
+    if (new_vel == UP) {
+        return (snake->velocity == DOWN) ? DOWN: UP;
+    }
+    else if (new_vel == LEFT) {
+        return (snake->velocity == RIGHT) ? RIGHT: LEFT;
+    }
+    else if (new_vel == DOWN) {
+        return (snake->velocity == UP) ? UP: DOWN;
+    }
+    else if (new_vel == RIGHT) {
+        return (snake->velocity == LEFT) ? LEFT: RIGHT;
+    }
+    else {
+        return new_vel;
+    }
+}
+
+short ate_apple(Map map, Snake* snake) {
     if(map.layout[snake->position] == APPLE) {
         return 1;
     }
@@ -75,6 +94,10 @@ void move_snake(Snake* snake, Map* map) {
         }
 
         Snake* newTail = (Snake*) malloc(sizeof(Snake));
+        if(!newTail) {
+            printf("no memory");
+            exit (1);
+        }
         newTail->velocity = current->velocity;
         newTail->isHead = 0;
         newTail->next = NULL;
@@ -106,6 +129,17 @@ void checkloss(Snake* snake, Map map) {
     //check if snake hit border
     if (map.layout[snake->position] == '0' ||
         map.layout[snake->position] == 's') {
+        free_map(&map);
+        free_snake(snake);
         exit(1);
+    }
+}
+
+void free_snake(Snake* snake) {
+    Snake* current = snake;
+    while (current != NULL) {
+        Snake* next = current->next;
+        free(current);
+        current = next;
     }
 }

@@ -10,11 +10,20 @@ void generate_apple(Map* map) {
     int size = (map->width + 2) * (map->height + 2);
     int apple_pos;
 
-    do {
-        apple_pos = rand() % size;
-    } while(map->layout[apple_pos] != '.');
+    short isSpace = 0;
 
-    map->layout[apple_pos] = 'A';
+    for(int i = 0; i < size; i++) {
+        if(map->layout[i] == '.') {
+            isSpace = 1;
+        }
+    }
+    if(isSpace) {
+        do {
+            apple_pos = rand() % size;
+        } while(map->layout[apple_pos] != '.');
+
+        map->layout[apple_pos] = 'A';
+    }
 }
 
 Map generate_map(int numApples, int width, int height) {
@@ -82,4 +91,8 @@ void print_map(Map map) {
         }
         printf("\n");
     }
+}
+
+void free_map(Map* map) {
+    free(map->layout);
 }
