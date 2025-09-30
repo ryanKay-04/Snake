@@ -31,9 +31,9 @@ short ate_apple(Map map, Snake* snake);
 
 int position_transfer(char direction, int position, Map map);
 
-void move_snake(Snake* snake, Map* map);
+int move_snake(Snake* snake, Map* map);
 
-void checkloss(Snake* snake, Map map);
+int checkloss(Snake* snake, Map map);
 
 void free_snake(Snake* snake);
 

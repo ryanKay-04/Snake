@@ -70,7 +70,7 @@ int position_transfer(char direction, int position, Map map) {
     return position;
 }
 
-void move_snake(Snake* snake, Map* map) {
+int move_snake(Snake* snake, Map* map) {
     Snake* current = snake;
     int ateApple = 0;
 
@@ -78,7 +78,9 @@ void move_snake(Snake* snake, Map* map) {
     while(current != NULL) {
         current->position = position_transfer(current->velocity, current->position, *map);
         if(current->isHead == 1) {
-            checkloss(current, *map);
+            if (checkloss(current, *map)) {
+                return 1;
+            }
             if (ate_apple(*map, snake)) {
                 ateApple = 1;
             }
@@ -123,16 +125,18 @@ void move_snake(Snake* snake, Map* map) {
         current->velocity = current->prev->velocity;
         current = current->prev;
     }
+    return 0;
 }
 
-void checkloss(Snake* snake, Map map) {
+int checkloss(Snake* snake, Map map) {
     //check if snake hit border
     if (map.layout[snake->position] == '0' ||
         map.layout[snake->position] == 's') {
         free_map(&map);
         free_snake(snake);
-        exit(1);
+        return 1;
     }
+    return 0;
 }
 
 void free_snake(Snake* snake) {
