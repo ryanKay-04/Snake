@@ -39,7 +39,7 @@ char check_valid_velocity (Snake* snake, char new_vel) {
         return (snake->velocity == LEFT) ? LEFT: RIGHT;
     }
     else {
-        return new_vel;
+        return snake->velocity;
     }
 }
 
